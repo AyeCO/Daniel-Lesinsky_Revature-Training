@@ -1,0 +1,249 @@
+As someone new to Javascrpit I want to understand first-class functions and callbacks.
+
+Generate me a .js file using those features and use comments to explain how they work.
+
+Output:
+
+
+/*
+=========================================================
+ JAVASCRIPT: FIRST-CLASS FUNCTIONS AND CALLBACKS
+=========================================================
+
+Learning objectives:
+1. Understand what first-class functions are.
+2. Store functions in variables.
+3. Pass functions as arguments to other functions.
+4. Return functions from other functions.
+5. Understand and use callbacks.
+*/
+
+
+// =======================================================
+// 1. FIRST-CLASS FUNCTIONS
+// =======================================================
+
+// In JavaScript, functions are treated like regular values.
+//
+// This means you can:
+// - Assign a function to a variable.
+// - Pass a function into another function.
+// - Return a function from another function.
+
+// Assigning a function to a variable.
+const sayHello = function () {
+    console.log("Hello! Welcome to JavaScript.");
+};
+
+// Calling the function.
+sayHello();
+
+
+// =======================================================
+// 2. PASSING FUNCTIONS AS ARGUMENTS
+// =======================================================
+
+// Because functions are values, we can pass them
+// into other functions as arguments.
+
+function greetUser(name, greetingFunction) {
+
+    // We execute the function that was passed in.
+    greetingFunction(name);
+
+}
+
+// These are two different functions.
+function sayGoodMorning(name) {
+    console.log("Good morning, " + name + "!");
+}
+
+function sayGoodEvening(name) {
+    console.log("Good evening, " + name + "!");
+}
+
+// We pass the functions into greetUser.
+greetUser("Alex", sayGoodMorning);
+greetUser("Alex", sayGoodEvening);
+
+
+// =======================================================
+// 3. WHAT IS A CALLBACK?
+// =======================================================
+
+// A callback is simply a function passed into another
+// function, which is then called by that other function.
+//
+// The greetingFunction parameter above is a callback.
+//
+// Let's look at another example.
+
+function calculate(number1, number2, operation) {
+
+    // operation is a callback function.
+    // We don't know what calculation it will perform.
+    // That decision is made by the function we pass in.
+
+    return operation(number1, number2);
+}
+
+// Different callback functions.
+function add(a, b) {
+    return a + b;
+}
+
+function subtract(a, b) {
+    return a - b;
+}
+
+function multiply(a, b) {
+    return a * b;
+}
+
+// Pass different callbacks to calculate().
+console.log("Addition:", calculate(10, 5, add));
+console.log("Subtraction:", calculate(10, 5, subtract));
+console.log("Multiplication:", calculate(10, 5, multiply));
+
+
+// =======================================================
+// 4. USING AN ANONYMOUS CALLBACK
+// =======================================================
+
+// We don't always need to create a named function.
+//
+// We can define the callback directly when calling
+// another function.
+
+const result = calculate(10, 5, function (a, b) {
+    return a / b;
+});
+
+console.log("Division:", result);
+
+
+// =======================================================
+// 5. ARROW FUNCTIONS AS CALLBACKS
+// =======================================================
+
+// JavaScript also allows us to write functions using
+// arrow function syntax.
+//
+// This is a shorter way of writing functions.
+
+const divide = (a, b) => a / b;
+
+console.log("Arrow function result:", divide(20, 4));
+
+// We can also pass arrow functions as callbacks.
+
+const arrowResult = calculate(20, 5, (a, b) => {
+    return a + b;
+});
+
+console.log("Arrow callback result:", arrowResult);
+
+
+// =======================================================
+// 6. CALLBACKS WITH ARRAY METHODS
+// =======================================================
+
+// Array methods such as map(), filter(), and forEach()
+// accept callback functions.
+//
+// This is one of the most common uses of callbacks.
+
+const numbers = [1, 2, 3, 4, 5];
+
+// forEach() executes a callback for each array item.
+console.log("Printing numbers:");
+
+numbers.forEach(function (number) {
+    console.log(number);
+});
+
+
+// map() executes a callback for each item and creates
+// a NEW array containing the returned values.
+
+const doubledNumbers = numbers.map((number) => {
+    return number * 2;
+});
+
+console.log("Doubled numbers:", doubledNumbers);
+
+
+// filter() executes a callback for each item.
+// It creates a NEW array containing items that pass
+// the condition (return true).
+
+const evenNumbers = numbers.filter((number) => {
+    return number % 2 === 0;
+});
+
+console.log("Even numbers:", evenNumbers);
+
+
+// =======================================================
+// 7. RETURNING A FUNCTION FROM ANOTHER FUNCTION
+// =======================================================
+
+// First-class functions can also be returned from
+// another function.
+
+function createMultiplier(multiplier) {
+
+    // This function returns another function.
+    return function (number) {
+
+        return number * multiplier;
+
+    };
+
+}
+
+// createMultiplier returns a new function.
+const double = createMultiplier(2);
+const triple = createMultiplier(3);
+
+// We can now call those returned functions.
+console.log("Double 10:", double(10));
+console.log("Triple 10:", triple(10));
+
+
+// =======================================================
+// 8. ASYNCHRONOUS CALLBACKS
+// =======================================================
+
+// Callbacks are also useful when something takes time.
+//
+// setTimeout() accepts a callback and executes it
+// after a specified delay.
+//
+// The delay is measured in milliseconds.
+
+console.log("Starting timer...");
+
+setTimeout(function () {
+
+    console.log("This message appears after 2 seconds!");
+
+}, 2000);
+
+console.log("This message appears before the timer finishes.");
+
+
+// =======================================================
+// END OF EXAMPLES
+// =======================================================
+//
+// Key takeaway:
+//
+// A FIRST-CLASS FUNCTION is a function that can be
+// treated like any other value.
+//
+// A CALLBACK is a function passed into another function
+// so that the receiving function can execute it.
+//
+// All callbacks are functions, but not all functions
+// are callbacks.
