@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>To-Do List</title>
+  </head>
+  <body style="background: rgb(20, 20, 20); color: white;"> 
+      
+      <h1>To-Do List</h1>
+      
+      <input type="text" id="new-task-input" placeholder="Enter task">
+      <p id="message"></p>
+      
+      <button id="add-task" onclick="onClick()">Add Task</button>
+        
+      <script>
+          const newTaskInputEl = document.getElementById("new-task-input");
+          const msgEl = document.getElementById("message");
+
+          function createTaskEl(content) {
+              const taskDiv = document.createElement("div");
+
+              const textEl = document.createElement("p");
+              textEl.textContent = content;
+              taskDiv.appendChild(textEl);
+              
+              const complCheckbox = document.createElement("input");
+              complCheckbox.type = "checkbox";
+              taskDiv.appendChild(complCheckbox);
+              
+              const complLabel = document.createElement("label");
+              complLabel.textContent = "Completed";
+              taskDiv.appendChild(complLabel);
+              
+              const deleteBtn = document.createElement("button");
+              deleteBtn.textContent = "Delete";
+              deleteBtn.addEventListener("click", () => {
+                  taskDiv.remove();
+              });
+              taskDiv.appendChild(deleteBtn);
+
+              return taskDiv;
+          }
+          
+          function onClick() {
+              const content = newTaskInputEl.value;
+              const taskEl = createTaskEl(content);
+              document.body.insertBefore(taskEl, newTaskInputEl);
+
+              newTaskInputEl.value = "";
+              msgEl.textContent = `Added: ${content}`;
+          }
+
+          newTaskInputEl.addEventListener("input", () => {
+              msgEl.textContent = `${newTaskInputEl.value.length} characters`;
+          });
+      </script>
+  </body>
+</html>
